@@ -1,0 +1,27 @@
+<div class="lead-magnet" style="background-color: var(--pactful-navy); color: white; padding: 60px 40px; border-radius: 20px; margin: 40px 0;">
+  <div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
+    
+    <div class="six columns">
+      <div style="position: relative; width: 100%; height: 0; padding-top: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; border-radius: 8px;">
+        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;"
+          src="https://www.canva.com/design/DAG_RTxcvUA/W5FBhp_U8-eBZARXZwFrJQ/view?embed" allowfullscreen="allowfullscreen">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="six columns" style="padding-left: 30px; text-align: left;">
+      <h2 style="color: white; margin-top: 0;">Get Your Own Copy</h2>
+      <p style="font-size: 1.6rem;">Take the first step toward your Second Act. Download the interactive workbook today.</p>
+      
+      <form style="margin-top: 30px;">
+        <label style="color: var(--pactful-cream);">Email Address</label>
+        <input type="email" placeholder="hello@example.com" required style="width: 100%; border-radius: 4px; border: none; padding: 12px; margin-bottom: 15px; color: #333;">
+        <button type="submit" class="button" style="background: var(--terracotta); color: white; border: none; width: 100%; font-weight: 600;">
+          Send Me My PDF Guide
+        </button>
+      </form>
+      <p style="font-size: 1.2rem; opacity: 0.7; margin-top: 15px;">🌿 Join our community of purposeful women.</p>
+    </div>
+
+  </div>
+</div>
