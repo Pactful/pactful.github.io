@@ -23,18 +23,24 @@
       line-height: 1.8; 
       background-color: var(--pactful-cream); 
       margin: 0; 
+      overflow-x: hidden; /* Prevents side-scrolling on mobile */
     }
     
-    .container { max-width: 1100px; }
+    .container { max-width: 1100px; width: 90%; }
     
-    /* Logo Styling */
+    /* Logo Styling - Fixed for Responsiveness */
     .logo-wrapper {
       text-align: center;
       padding: 50px 20px 10px;
+      width: 100%;
+      box-sizing: border-box;
     }
     .logo-img { 
       max-width: 280px; 
+      width: 100%; /* Allows it to shrink on mobile */
       height: auto; 
+      display: block;
+      margin: 0 auto; /* Forces center alignment */
       filter: drop-shadow(0 5px 15px rgba(10, 36, 64, 0.1));
     }
 
@@ -47,6 +53,7 @@
       color: var(--sage); 
       font-weight: 600; 
       margin-top: 10px;
+      padding: 0 10px;
     }
     
     h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--pactful-navy); }
@@ -67,6 +74,7 @@
       background-color: var(--pactful-navy); border-color: var(--pactful-navy); 
       font-weight: 600; color: white; text-transform: none;
       letter-spacing: 0.5px; height: 45px; line-height: 45px; padding: 0 30px;
+      white-space: nowrap;
     }
 
     .chat-button {
@@ -111,9 +119,25 @@
     .lead-magnet-row { display: flex; align-items: center; flex-wrap: wrap; }
     .lead-magnet-col { width: 50%; }
 
+    /* RESPONSIVE OVERRIDES */
     @media (max-width: 750px) {
       .lead-magnet-row { flex-direction: column; }
       .lead-magnet-col { width: 100% !important; padding-left: 0 !important; margin-bottom: 30px; }
+      
+      .hero { padding: 40px 20px; }
+      
+      .tagline { 
+        font-size: 0.9rem; 
+        letter-spacing: 2px; /* Reduced to fit on one line */
+      }
+
+      .logo-img {
+        max-width: 200px; /* Slightly smaller on mobile */
+      }
+      
+      .logo-wrapper {
+        padding: 30px 10px 10px;
+      }
     }
   </style>
 </head>
@@ -204,4 +228,3 @@
 
 </body>
 </html>
-
