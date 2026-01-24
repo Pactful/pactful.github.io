@@ -3,288 +3,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pactful | Thoughtful Counselling for a Fuller Life</title>
+  <title>Pactful Coaching | Purpose, Passion & Your Second Act</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+  
   <style>
-    /* Custom styles */
-    body {
-      font-family: 'Raleway', 'HelveticaNeue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      color: #333;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
+    :root {
+      --pactful-navy: #0A2440; 
+      --pactful-cream: #F4F1E6; 
+      --sage: #8A9A5B;
+      --terracotta: #E2725B;
+      --text: #0A2440;
+    }
+
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      color: var(--text); 
+      line-height: 1.8; 
+      background-color: var(--pactful-cream); 
+      margin: 0; 
     }
     
-    .container {
-      max-width: 1200px;
-      padding: 0 20px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1100px; }
     
-    header {
-      padding: 20px 0;
-      border-bottom: 1px solid #eee;
-      margin-bottom: 40px;
+    /* Logo Styling */
+    .logo-wrapper {
       text-align: center;
+      padding: 50px 20px 10px;
+    }
+    .logo-img { 
+      max-width: 280px; 
+      height: auto; 
+      filter: drop-shadow(0 5px 15px rgba(10, 36, 64, 0.1));
+    }
+
+    header { padding-bottom: 40px; text-align: center; }
+
+    .tagline { 
+      font-size: 1.1rem; 
+      letter-spacing: 4px; 
+      text-transform: uppercase; 
+      color: var(--sage); 
+      font-weight: 600; 
+      margin-top: 10px;
     }
     
-    .logo {
-      font-size: 2.5rem;
-      font-weight: 600;
-      color: #5D8AA8;
-      margin-bottom: 0;
+    h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--pactful-navy); }
+    
+    .hero { 
+      background: white; padding: 60px 40px; border-radius: 20px; 
+      box-shadow: 0 10px 30px rgba(10, 36, 64, 0.05); text-align: center; 
+      margin-bottom: 60px; border: 1px solid rgba(10, 36, 64, 0.05);
     }
     
-    .tagline {
-      font-size: 1.8rem;
-      color: #666;
-      margin-top: 5px;
+    .research-callout { 
+      background-color: white; border: 2px dashed var(--sage); 
+      padding: 40px; border-radius: 20px; text-align: center; margin-bottom: 60px; 
     }
-    
-    section {
-      margin-bottom: 60px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #eee;
+
+    /* Button Styling */
+    .button.button-primary { 
+      background-color: var(--pactful-navy); border-color: var(--pactful-navy); 
+      font-weight: 600; color: white; text-transform: none;
+      letter-spacing: 0.5px; height: 45px; line-height: 45px; padding: 0 30px;
     }
-    
-    h2 {
-      color: #5D8AA8;
-      font-size: 2.4rem;
-      margin-bottom: 20px;
-    }
-    
-    h3 {
-      font-size: 2rem;
-      color: #333;
-    }
-    
-    .hero {
-      background-color: #f9f9f9;
-      padding: 40px 20px;
+
+    .chat-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 30px;
+      background-color: var(--sage);
+      color: white;
+      text-decoration: none;
       border-radius: 5px;
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 20px;
-      color: #5D8AA8;
-    }
-    
-    .hero p {
-      font-size: 1.8rem;
-      margin-bottom: 30px;
-    }
-    
-    .button {
-      background-color: #5D8AA8;
-      border-color: #5D8AA8;
-    }
-    
-    .button:hover {
-      background-color: #4A708B;
-      border-color: #4A708B;
-    }
-    
-    .feature {
-      display: flex;
-      align-items: flex-start;
-      margin-bottom: 30px;
-    }
-    
-    .feature-icon {
-      font-size: 2.5rem;
-      margin-right: 15px;
-      color: #5D8AA8;
-      min-width: 40px;
-    }
-    
-    .feature-content {
-      flex: 1;
-    }
-    
-    .feature-content h3 {
-      margin-top: 0;
-      font-size: 1.8rem;
-    }
-    
-    .faq-item {
-      margin-bottom: 20px;
-    }
-    
-    .faq-item h4 {
       font-weight: 600;
-      margin-bottom: 5px;
-      font-size: 1.6rem;
+      transition: 0.3s;
     }
-    
-    footer {
-      background-color: #f9f9f9;
-      padding: 40px 0;
-      text-align: center;
+    .chat-button:hover { background-color: #76864a; color: white; }
+
+    .service-card { 
+      background: white; padding: 30px; border-radius: 15px; 
+      border-bottom: 4px solid var(--pactful-navy); text-align: center; 
+      height: 100%; transition: 0.3s ease-in-out; margin-bottom: 20px;
     }
-    
-    .contact-info {
-      margin-bottom: 20px;
+    .service-card:hover { transform: translateY(-8px); }
+
+    .lead-magnet { 
+      background-color: var(--pactful-navy); color: white; 
+      padding: 60px 40px; border-radius: 20px; margin: 40px 0; 
     }
+    .lead-magnet h2 { color: white; margin-top: 0; }
+
+    footer { padding: 60px 0 40px; text-align: center; border-top: 1px solid rgba(10, 36, 64, 0.1); }
     
-    .contact-item {
-      margin-bottom: 10px;
+    .disclaimer {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #666;
+      max-width: 800px;
+      margin: 40px auto 0;
+      padding: 20px;
+      border-top: 1px solid #ddd;
+      font-style: italic;
     }
-    
-    .philosophy-list {
-      list-style: none;
-      padding-left: 0;
-    }
-    
-    .philosophy-list li {
-      padding-left: 25px;
-      position: relative;
-      margin-bottom: 15px;
-    }
-    
-    .philosophy-list li:before {
-      content: "✓";
-      color: #5D8AA8;
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-    }
-    
-    @media (min-width: 550px) {
-      .row-services {
-        display: flex;
-        flex-wrap: wrap;
-        margin-left: -10px;
-        margin-right: -10px;
-      }
-      
-      .service-column {
-        flex: 1;
-        min-width: 30%;
-        padding: 10px;
-      }
-    }
-    
-    @media (max-width: 549px) {
-      .service-column {
-        margin-bottom: 30px;
-      }
+
+    .lead-magnet-row { display: flex; align-items: center; flex-wrap: wrap; }
+    .lead-magnet-col { width: 50%; }
+
+    @media (max-width: 750px) {
+      .lead-magnet-row { flex-direction: column; }
+      .lead-magnet-col { width: 100% !important; padding-left: 0 !important; margin-bottom: 30px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Logo at the top -->
+  <div class="logo-wrapper">
+    <img src="pactful-logo.png" alt="Pactful Coaching Logo" class="logo-img">
+  </div>
+
   <header>
     <div class="container">
-      <h1 class="logo">Pactful</h1>
-      <p class="tagline">Thoughtful Counselling for a Fuller Life</p>
+      <p class="tagline">Purpose • Passion • Your Second Act</p>
     </div>
   </header>
   
   <div class="container">
     <div class="hero">
-      <h1>A Space for Growth, Healing & Clarity</h1>
-      <p>Life can be overwhelming, relationships can be complicated, and sometimes, we just need someone to listen. At <strong>Pactful</strong>, we offer a safe, supportive space where you can explore your thoughts, heal from past experiences, and move forward with confidence.</p>
-      <p><strong>You don't have to navigate this alone. Let's find a way forward, together.</strong></p>
-      <p>📍 <em>In-person & online counselling available</em></p>
-      <a href="https://zcal.co/pactful" class="button button-primary">Book a Free Consultation</a> 
+      <h1>Turn Your Crossroads into Your Calling.</h1>
+      <p>Helping women navigate life’s transitions with heart, strategy, and the power of Ikigai.</p>
+      <a href="https://zcal.co/i/NFxxc-m1" class="button button-primary" target="_blank">Book Your Free Discovery Session</a> 
     </div>
-    
-    <section id="about">
-      <h2>About Us</h2>
-      <h3>Thoughtful Counselling, Tailored for You</h3>
-      <p>At Pactful, we believe in the power of conversation, connection, and self-discovery. Our approach is grounded in compassion and evidence-based techniques to support you in creating meaningful, lasting change.</p>
-      <p>Whether you're facing personal struggles, relationship challenges, or simply seeking personal growth, we're here to guide you toward clarity and well-being.</p>
-      
-      <h2>Our Philosophy:</h2>
-      <ul class="philosophy-list">
-        <li><strong>Empathy First</strong> – We listen without judgment.</li>
-        <li><strong>Tailored Support</strong> – No one-size-fits-all solutions.</li>
-        <li><strong>Sustainable Growth</strong> – Small steps lead to lasting change.</li>
-      </ul>
-      
-      <a href="https://zcal.co/pactful" class="button button-primary u-full-width">Meet Your Counsellor</a>
-    </section>
-    
+
+    <div class="research-callout">
+      <h3>Join the "Tea & Chat" Research 🌿</h3>
+      <p>I am building Pactful with you in mind. I'd love to hear your story in a 15-minute informal session.</p>
+      <a href="https://zcal.co/i/MeK-DEB_" class="chat-button" target="_blank">Schedule a Tea & Chat</a>
+    </div>
+
     <section id="services">
-      <h2>Our Services</h2>
-      <h3>Support That Meets You Where You Are</h3>
-      <p>We offer a range of counselling and coaching services designed to help you feel more in control, connected, and fulfilled.</p>
-      
-      <div class="row-services">
-        <div class="service-column">
-          <div class="feature">
-            <div class="feature-icon">💡</div>
-            <div class="feature-content">
-              <h3>Individual Counselling</h3>
-              <p>For stress, anxiety, depression, self-esteem, and personal growth.</p>
-            </div>
+      <div class="row">
+        <div class="one-third column">
+          <div class="service-card">
+            <h3>Expat Anchor</h3>
+            <p>Find your purpose in a new land.</p>
+            <a href="https://zcal.co/i/Z66FwU5y" class="button" target="_blank">Book 1:1 Session</a>
           </div>
         </div>
-        
-        <div class="service-column">
-          <div class="feature">
-            <div class="feature-icon">💛</div>
-            <div class="feature-content">
-              <h3>Couples & Relationship Counselling</h3>
-              <p>Improve communication, resolve conflicts, and build stronger connections.</p>
-            </div>
+        <div class="one-third column">
+          <div class="service-card">
+            <h3>Purpose Relaunch</h3>
+            <p>Return to your calling after a break.</p>
+            <a href="https://zcal.co/i/Z66FwU5y" class="button" target="_blank">Book 1:1 Session</a>
           </div>
         </div>
-        
-        <div class="service-column">
-          <div class="feature">
-            <div class="feature-icon">🚀</div>
-            <div class="feature-content">
-              <h3>Coaching & Personal Development</h3>
-              <p>Navigate career transitions, set meaningful goals, and unlock your potential.</p>
-            </div>
+        <div class="one-third column">
+          <div class="service-card">
+            <h3>Second Act</h3>
+            <p>Design a vibrant life as an empty nester.</p>
+            <a href="https://zcal.co/i/Z66FwU5y" class="button" target="_blank">Book 1:1 Session</a>
           </div>
         </div>
       </div>
-      
-      <p>✨ <strong>Online & In-Person Sessions Available</strong></p>
-      <a href="https://zcal.co/pactful" class="button button-primary u-full-width">Get started today</a>
     </section>
-    
-    <section id="faq">
-      <h2>FAQs</h2>
-      
-      <div class="faq-item">
-        <h4>Who is counselling for?</h4>
-        <p>Anyone who wants to better understand themselves, work through challenges, or develop healthier relationships.</p>
+
+    <div class="lead-magnet">
+      <div class="row lead-magnet-row">
+        <div class="six columns lead-magnet-col">
+          <div style="position: relative; width: 100%; height: 0; padding-top: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.3); overflow: hidden; border-radius: 8px;">
+            <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;"
+              src="https://www.canva.com/design/DAG_RTxcvUA/W5FBhp_U8-eBZARXZwFrJQ/view?embed" allowfullscreen="allowfullscreen">
+            </iframe>
+          </div>
+        </div>
+        <div class="six columns lead-magnet-col" style="padding-left: 40px; text-align: left;">
+          <h2>The 5-Minute Ikigai Spark</h2>
+          <p>Get your interactive guide copy now.</p>
+          <form style="margin-top: 20px;">
+            <input type="email" placeholder="pactful.coaching@gmail.com" required style="width: 100%; border-radius: 4px; border: none; padding: 12px; margin-bottom: 15px; color: #333;">
+            <button type="submit" class="button" style="background: var(--terracotta); color: white; border: none; width: 100%; font-weight: 600;">Send My Guide</button>
+          </form>
+        </div>
       </div>
-      
-      <div class="faq-item">
-        <h4>Do you offer virtual sessions?</h4>
-        <p>Yes, we offer both in-person and online counselling.</p>
-      </div>
-      
-      <div class="faq-item">
-        <h4>How do I get started?</h4>
-        <p>Simply book a free consultation, and we'll guide you through the next steps.</p>
-      </div>
-    </section>
-    
-    <section id="contact">
-      <h2>Contact Us</h2>
-      <h3>Let's Talk</h3>
-      <p>Taking the first step can feel daunting, but we're here to make it easier. Reach out today and start your journey toward a more Pactful life.</p>
-      
-      <div class="contact-info">
-        <div class="contact-item">📍 <strong>Location:</strong> London, UK</div>
-        <div class="contact-item">📧 <strong>Email:</strong> shadia@pactful.life</div>
-      </div>
-      
-      <a href="https://zcal.co/pactful" class="button button-primary u-full-width">Book a Free Consultation</a>
-    </section>
-  </div>
-  
-  <footer>
-    <div class="container">
-      <p>&copy; 2025 Pactful. All rights reserved.</p>
     </div>
-  </footer>
+
+    <footer>
+      <p>📍 London, UK | 📧 <a href="mailto:pactful.coaching@gmail.com" style="color: var(--pactful-navy); text-decoration: none; font-weight: 600;">pactful.coaching@gmail.com</a></p>
+      <p>© 2026 Pactful Coaching. All rights reserved.</p>
+      
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> Coaching is a collaborative process designed to facilitate personal and professional growth. 
+        Pactful Coaching services do not include psychological counseling, therapy, or medical advice. 
+        If you are experiencing a mental health crisis or require clinical intervention, please consult a licensed healthcare professional. 
+        Results vary based on individual commitment and circumstances.
+      </div>
+    </footer>
+  </div>
+
 </body>
 </html>
+
