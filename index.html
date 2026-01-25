@@ -55,30 +55,6 @@
       padding: 0 10px;
     }
 
-    .site-nav-section {
-      margin-bottom: 40px;
-      text-align: center;
-    }
-    .nav-card {
-      display: block;
-      background: white;
-      padding: 20px;
-      border: 1px solid rgba(10, 36, 64, 0.1);
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--pactful-navy);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.3s ease;
-    }
-    .nav-card:hover {
-      background-color: var(--pactful-navy);
-      color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(10, 36, 64, 0.1);
-    }
-    
     h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--pactful-navy); }
     
     .hero { 
@@ -87,7 +63,6 @@
       margin-bottom: 60px; border: 1px solid rgba(10, 36, 64, 0.05);
     }
 
-    /* ABOUT SECTION IMAGE LOGIC */
     .about-section {
       margin-bottom: 80px;
       display: flex;
@@ -96,8 +71,8 @@
     }
     .image-container {
       width: 100%;
-      min-height: 450px;
-      background-color: var(--pactful-navy); /* Brand Navy if image fails */
+      min-height: 500px; 
+      background-color: var(--pactful-navy);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
@@ -157,6 +132,7 @@
     }
     .service-card:hover { transform: translateY(-8px); }
 
+    /* LEAD MAGNET SECTION */
     .lead-magnet-box { 
       background-color: var(--pactful-navy); 
       color: white; 
@@ -164,7 +140,6 @@
       border-radius: 20px; 
       margin: 80px 0; 
     }
-    .lead-magnet-box h2 { color: white; margin-top: 0; }
     .lead-magnet-row { display: flex; align-items: center; flex-wrap: wrap; }
 
     footer { padding: 60px 0 40px; text-align: center; border-top: 1px solid rgba(10, 36, 64, 0.1); margin-top: 40px; }
@@ -185,14 +160,16 @@
       .six.columns, .five.columns, .seven.columns { width: 100% !important; padding: 0 !important; margin-bottom: 30px; }
       .about-text { padding-top: 30px; text-align: center; }
       .hero { padding: 40px 20px; }
+      .lead-magnet-box { padding: 40px 20px; }
       .image-container { min-height: 350px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- 1. LOGO -->
   <div class="logo-wrapper">
-    <img src="/images/pactful-logo.png" alt="Pactful Coaching Logo" class="logo-img">
+    <img src="images/pactful-logo.png" alt="Pactful Coaching Logo" class="logo-img">
   </div>
 
   <header>
@@ -203,17 +180,7 @@
   
   <div class="container">
 
-    <div class="site-nav-section">
-      <div class="row">
-        <div class="six columns">
-          <a href="index.html" class="nav-card">Home</a>
-        </div>
-        <div class="six columns">
-          <a href="about/index.html" class="nav-card">About</a>
-        </div>
-      </div>
-    </div>
-
+    <!-- HERO SECTION -->
     <div class="hero">
       <h1>Turn Your Crossroads into Your Calling.</h1>
       <p>Helping women navigate life’s transitions with heart, strategy, and the power of Ikigai.</p>
@@ -225,8 +192,7 @@
       <div class="row">
         <div class="five columns">
           <div class="image-container">
-            <!-- Updated to pactful-photo.jpg -->
-            <img src="/images/pactful-photo.jpg" alt="Shadia Azizuddin" class="about-img" onerror="this.style.opacity='0'">
+            <img src="images/pactful-photo.jpg" alt="Shadia Azizuddin" class="about-img" onerror="this.style.display='none'">
           </div>
         </div>
         <div class="seven columns about-text">
@@ -244,8 +210,8 @@
       <div class="research-text">
         <p>I am building Pactful with you in mind. I am conducting some research into how we as women navigate major life crossroads and find our sense of purpose (Ikigai) during times of change.</p>
         <p>Whether you are settling into life in the UK as an expat, preparing to re-enter the work space after a break, or discovering your "Second Act" now that the kids have left home, I'd love your input.</p>
-        <p>It's just 7 questions and completely confidential. Thank you for helping me build a service that supports our community! </p>
-        <div class="signature">Love Shadia </div>
+        <p>It's just 7 questions and completely confidential. Thank you for helping me build a service that supports our community! 🤗</p>
+        <div class="signature">Love Shadia 💕</div>
       </div>
       <a href="discovery-form.html" class="survey-button">Take the 3-Minute Research Survey</a>
     </div>
@@ -277,27 +243,17 @@
       </div>
     </section>
 
-    <!-- LEAD MAGNET -->
+    <!-- LEAD MAGNET (Blue Box) -->
     <div class="lead-magnet-box">
       <div class="row lead-magnet-row">
-        <div class="six columns" style="text-align: left; padding-right: 20px;">
-          <h2>The 5-Minute Ikigai Spark</h2>
-          <p style="opacity: 0.9;">Get your interactive workbook now. Type your reflections directly into the PDF on your phone or computer.</p>
-          
-          <form action="https://formspree.io/f/pactful.coaching@gmail.com" method="POST" style="margin-top: 30px;">
-            <input type="hidden" name="_next" value="https://drive.google.com/uc?export=download&id=19So9QDkBEkTY8W934ePjNNKdYlX9Pi5c">
-            <input type="hidden" name="_subject" value="New Lead Magnet Request: Ikigai Spark">
-
-            <input type="email" name="email" placeholder="hello@pactful.life" required 
-                   style="width: 100%; border-radius: 4px; border: none; padding: 15px; margin-bottom: 15px; color: #333; font-size: 1rem;">
-            
-            <button type="submit" class="button" 
-                    style="background: var(--terracotta); color: white; border: none; width: 100%; font-weight: 600; height: 55px; font-size: 1.1rem; text-transform: uppercase;">
-              Send My Guide
-            </button>
-          </form>
+        
+        <!-- LEFT COLUMN: BREVO FORM -->
+        <div class="six columns">
+           <!-- Note: Removed 'background: white' so your white text shows on the Navy background -->
+           <iframe width="540" height="650" src="https://94f61ef7.sibforms.com/serve/MUIFAGOtTn271sys1NRAXq3sA64af2t_DFIwemMc8OH83b5HRWTlO3Miotak_Sd29K32cXkmsRldcKhdS4ff-vPz_WAuYivywADJWJiAg-O-aH8bliI_0Ix6UVBj2ubR6ulrWPYiovptmkP7rXve-MV6ex4XXOGhLp__LLNBeWPCdoiIFb9y_i37tvPS2A2wABlS5UVem77o5GknUw==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
         </div>
         
+        <!-- RIGHT COLUMN: CANVA PREVIEW -->
         <div class="six columns">
           <div style="position: relative; width: 100%; height: 0; padding-top: 125%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; border-radius: 8px; touch-action: none;">
             <iframe 
@@ -308,6 +264,7 @@
             </iframe>
           </div>
         </div>
+
       </div>
     </div>
 
