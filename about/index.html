@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Section Specific Styles */
+    .heart-section {
+      --pactful-navy: #0A2440;
+      --pactful-cream: #F4F1E6;
+      --sage: #8A9A5B;
+      
+      background-color: var(--pactful-cream);
+      padding: 80px 20px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--pactful-navy);
+      line-height: 1.8;
+    }
+
+    .heart-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    /* Image Styling */
+    .heart-image-wrapper {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .heart-image-wrapper img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px; /* Soft rounded corners */
+      box-shadow: 20px 20px 0px var(--sage); /* Decorative offset shadow */
+      display: block;
+    }
+
+    /* Text Styling */
+    .heart-content {
+      flex: 1.5;
+    }
+
+    .heart-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      color: var(--pactful-navy);
+      position: relative;
+    }
+
+    .heart-content h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: var(--sage);
+      margin-top: 10px;
+    }
+
+    .heart-content p {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .heart-content strong {
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .heart-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .heart-content h2::after {
+        margin: 10px auto;
+      }
+
+      .heart-image-wrapper {
+        min-width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .heart-image-wrapper img {
+        box-shadow: 10px 10px 0px var(--sage); /* Smaller shadow for mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="heart-section">
+    <div class="heart-container">
+      
+      <div class="heart-image-wrapper">
+        <!-- Ensure your photo is named shadia-photo.jpg -->
+        <img src="pactful-photo.jpg" alt="Shadia Azizuddin - Founder of Pactful Coaching">
+      </div>
+
+      <div class="heart-content">
+        <h2>The Heart Behind Pactful</h2>
+        
+        <p>I know what it feels like to stand at a crossroads. Whether you are navigating a new culture as an expat, returning to the workforce after a hiatus, or reimagining your life as an empty nester, these transitions can feel overwhelming.</p>
+        
+        <p>I founded <strong>Pactful Coaching</strong> because I've navigated all 3 and I believe that these "middle" chapters aren't endings—they are invitations. With my 12+ years of coaching and mentoring experience my mission is to help women like you move from a place of "What now?" to a place of "What's next?" with clarity, strategy, and soul.</p>
+        
+        <p>Together, we’ll use the wisdom of Ikigai to build a life that feels as good on the inside as it looks on the outside.</p>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

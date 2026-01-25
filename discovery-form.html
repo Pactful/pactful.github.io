@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey: Discovering your Ikigai & Second Act | Pactful Coaching</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
+  
+  <!-- Zcal Script -->
+  <script type="text/javascript" async src="https://static.zcal.co/embed/v1/embed.js"></script>
+
+  <style>
+    :root {
+      --pactful-navy: #0A2440; 
+      --pactful-cream: #F4F1E6; 
+      --sage: #8A9A5B;
+      --terracotta: #E2725B;
+      --text: #0A2440;
+    }
+
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      color: var(--text); 
+      background-color: var(--pactful-cream); 
+      margin: 0; 
+      min-height: 100vh;
+    }
+
+    .logo-header { text-align: center; padding: 40px 0 10px; }
+    .logo-img { max-width: 180px; height: auto; }
+
+    .form-container {
+      max-width: 700px;
+      margin: 20px auto 80px;
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(10, 36, 64, 0.08);
+    }
+
+    .progress-container { margin-bottom: 40px; }
+    .progress-bar { height: 6px; background: #eee; border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sage); width: 16%; transition: width 0.4s ease; }
+
+    h1 { font-family: 'Playfair Display', serif; color: var(--pactful-navy); font-size: 2.2rem; margin-bottom: 20px; line-height: 1.2; }
+    h2 { font-family: 'Playfair Display', serif; color: var(--pactful-navy); font-size: 1.8rem; margin-bottom: 20px; }
+
+    .intro-text { font-size: 1rem; line-height: 1.7; color: #444; margin-bottom: 30px; }
+    
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeIn 0.5s ease; }
+
+    label.question-label { font-weight: 600; margin-top: 30px; display: block; color: var(--pactful-navy); font-size: 1.1rem; line-height: 1.4; }
+    
+    .option-group { margin-top: 15px; }
+    .option-item { margin-bottom: 12px; display: flex; align-items: flex-start; }
+    .option-item input { margin-right: 12px; margin-top: 6px; }
+    .option-item label { font-weight: 400; margin: 0; cursor: pointer; }
+
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-top: 10px; font-family: 'Montserrat', sans-serif; box-sizing: border-box;
+    }
+    textarea { height: 100px; resize: none; }
+
+    /* Conditional Zcal Box */
+    #zcal-booking-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #fff9f0;
+      border: 1px solid var(--sage);
+      border-radius: 10px;
+      animation: fadeIn 0.5s ease;
+    }
+    .zcal-link {
+      color: var(--terracotta);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .button-row { margin-top: 50px; display: flex; justify-content: space-between; }
+    .btn-prev { background: transparent; border: 1px solid var(--pactful-navy); color: var(--pactful-navy); padding: 0 30px; height: 45px; line-height: 45px; text-transform: none; font-weight: 600; border-radius: 4px; }
+    .btn-next, .btn-submit { background: var(--pactful-navy); color: white; border: none; padding: 0 40px; height: 45px; line-height: 45px; text-transform: none; font-weight: 600; cursor: pointer; border-radius: 4px; }
+    .btn-submit { background: var(--terracotta); }
+
+    .disclaimer-box { 
+      font-size: 0.85rem; color: #666; background: #f9f9f9; padding: 20px; border-radius: 8px; margin-top: 30px; line-height: 1.6;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 600px) {
+      .form-container { padding: 30px 20px; width: 90%; }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-header">
+    <img src="pactful-logo.png" alt="Pactful Logo" class="logo-img">
+  </div>
+
+  <div class="container">
+    <div class="form-container">
+      
+      <div class="progress-container">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <form id="pactfulSurvey" action="https://formspree.io/f/pactful.coaching@gmail.com" method="POST">
+        
+        <!-- STEP 1: Intro -->
+        <div class="form-step active">
+          <h1>Discovering your Ikigai & Second Act</h1>
+          <div class="intro-text">
+            Welcome! This survey is designed for women currently navigating major life crossroads. <br><br>
+            My mission at Pactful Coaching is to help women turn these transitions into a powerful "Second Act" using the Ikigai framework. This survey takes approximately 3 minutes to complete.
+          </div>
+          
+          <label class="question-label" for="email">Email *</label>
+          <input type="email" name="email" id="email" required placeholder="pactful.coaching@gmail.com">
+        </div>
+
+        <!-- STEP 2: Transitions -->
+        <div class="form-step">
+          <h2>Life Transitions</h2>
+          <label class="question-label">Which of these life transitions are you currently navigating? *</label>
+          <div class="option-group">
+            <div class="option-item"><input type="radio" name="transition" value="Expat" required id="t1"> <label for="t1">Moving to a new country (Expat life)</label></div>
+            <div class="option-item"><input type="radio" name="transition" value="Workforce" id="t2"> <label for="t2">Returning to the workforce after a break</label></div>
+            <div class="option-item"><input type="radio" name="transition" value="Empty Nest" id="t3"> <label for="t3">Children leaving home (Empty Nest)</label></div>
+            <div class="option-item"><input type="radio" name="transition" value="Other" id="t4"> <label for="t4">Other:</label></div>
+            <input type="text" name="transition_other" placeholder="Please specify...">
+          </div>
+
+          <label class="question-label">When you describe yourself today, do you feel more like a 'former version' of yourself or the 'new version' emerging? *</label>
+          <div class="option-group">
+            <div class="option-item"><input type="radio" name="identity" value="Former Version" required id="i1"> <label for="i1">Former Version</label></div>
+            <div class="option-item"><input type="radio" name="identity" value="New Version Emerging" id="i2"> <label for="i2">New Version Emerging</label></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Clarity -->
+        <div class="form-step">
+          <h2>Clarity & Purpose</h2>
+          <label class="question-label">How clear do you feel about your 'Next Chapter' *</label>
+          <div class="option-group">
+            <div class="option-item"><input type="radio" name="clarity" value="Not clear at all" required id="c1"> <label for="c1">Not clear at all</label></div>
+            <div class="option-item"><input type="radio" name="clarity" value="Somewhat clear" id="c2"> <label for="c2">Somewhat clear</label></div>
+            <div class="option-item"><input type="radio" name="clarity" value="Moderately clear" id="c3"> <label for="c3">Moderately clear</label></div>
+            <div class="option-item"><input type="radio" name="clarity" value="Very clear" id="c4"> <label for="c4">Very clear</label></div>
+            <div class="option-item"><input type="radio" name="clarity" value="Extremely clear" id="c5"> <label for="c5">Extremely clear</label></div>
+          </div>
+
+          <label class="question-label">What is the single biggest barrier preventing you from pursuing a passion project? *</label>
+          <div class="option-group">
+            <div class="option-item"><input type="radio" name="barrier" value="Time" required id="b1"> <label for="b1">Time</label></div>
+            <div class="option-item"><input type="radio" name="barrier" value="Confidence" id="b2"> <label for="b2">Confidence</label></div>
+            <div class="option-item"><input type="radio" name="barrier" value="Clarity" id="b3"> <label for="b3">Clarity</label></div>
+            <div class="option-item"><input type="radio" name="barrier" value="Money" id="b4"> <label for="b4">Money</label></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Support -->
+        <div class="form-step">
+          <h2>Support & Valued Time</h2>
+          <label class="question-label" for="two_hours">If you had 2 hours a week dedicated purely to you, what would you do? *</label>
+          <textarea name="two_hours_use" id="two_hours" required></textarea>
+
+          <label class="question-label">What kind of support would feel most valuable? *</label>
+          <div class="option-group">
+            <div class="option-item"><input type="checkbox" name="support[]" value="1:1 Coaching" id="s1"> <label for="s1">1:1 Coaching</label></div>
+            <div class="option-item"><input type="checkbox" name="support[]" value="Group Workshops" id="s2"> <label for="s2">Group Workshops</label></div>
+            <div class="option-item"><input type="checkbox" name="support[]" value="Digital Workbooks" id="s3"> <label for="s3">Digital Workbooks</label></div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Contact & Zcal Trigger -->
+        <div class="form-step">
+          <h2>Personal Connection</h2>
+          <label class="question-label">Would you be open to a 15 minute 'Tea & Chat Interview'? *</label>
+          <div class="option-group">
+            <div class="option-item">
+                <input type="radio" name="interview_open" value="Yes" required id="v1" onchange="toggleZcal(true)"> 
+                <label for="v1">Yes</label>
+            </div>
+            <div class="option-item">
+                <input type="radio" name="interview_open" value="No" id="v2" onchange="toggleZcal(false)"> 
+                <label for="v2">No</label>
+            </div>
+          </div>
+
+          <!-- Clickable Link appears here if "Yes" is clicked -->
+          <div id="zcal-booking-box">
+            <p style="margin-bottom: 5px;">Wonderful! Since you're open to it, you can book your slot right now:</p>
+            <a href="https://zcal.co/i/MeK-DEB_" target="_blank" class="zcal-link">👉 Schedule your 15-minute Tea & Chat</a>
+          </div>
+
+          <label class="question-label" for="name">Please leave your name *</label>
+          <input type="text" name="full_name" id="name" required>
+
+          <label class="question-label" for="phone">Phone number (optional)</label>
+          <input type="tel" name="phone_number" id="phone">
+        </div>
+
+        <!-- STEP 6: Privacy -->
+        <div class="form-step">
+          <h2>Privacy & Consent</h2>
+          <div class="disclaimer-box">
+            Information collected is confidential market research for Pactful Coaching and will not be shared with third parties.
+          </div>
+          <label class="question-label">Consent *</label>
+          <div class="option-item">
+            <input type="checkbox" name="consent" id="consent" required>
+            <label for="consent">I consent</label>
+          </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="button-row">
+          <button type="button" class="btn-prev" id="prevBtn" disabled>Back</button>
+          <button type="button" class="btn-next" id="nextBtn">Next Step</button>
+          <button type="submit" class="btn-submit" id="submitBtn" style="display:none;">Submit Survey</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const formSteps = document.querySelectorAll(".form-step");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const progressFill = document.getElementById("progressFill");
+    
+    let currentStep = 0;
+
+    // Show/Hide Zcal Link logic
+    function toggleZcal(show) {
+      const box = document.getElementById('zcal-booking-box');
+      box.style.display = show ? 'block' : 'none';
+    }
+
+    function updateForm() {
+      formSteps.forEach((step, index) => {
+        step.classList.toggle("active", index === currentStep);
+      });
+      prevBtn.disabled = currentStep === 0;
+      if (currentStep === formSteps.length - 1) {
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "block";
+      } else {
+        nextBtn.style.display = "block";
+        submitBtn.style.display = "none";
+      }
+      const progress = ((currentStep + 1) / formSteps.length) * 100;
+      progressFill.style.width = progress + "%";
+      window.scrollTo(0, 0);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      const inputs = formSteps[currentStep].querySelectorAll('input[required], textarea[required]');
+      let valid = true;
+      inputs.forEach(input => {
+        if (input.type === 'radio' || input.type === 'checkbox') {
+          const name = input.name;
+          const checked = formSteps[currentStep].querySelector(`input[name="${name}"]:checked`);
+          if (!checked) valid = false;
+        } else {
+          if (!input.value) valid = false;
+        }
+      });
+      if (!valid) {
+        alert("Please answer all required questions marked with * to continue.");
+        return;
+      }
+      if (currentStep < formSteps.length - 1) {
+        currentStep++;
+        updateForm();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        updateForm();
+      }
+    });
+  </script>
+</body>
+</html>
