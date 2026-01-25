@@ -64,7 +64,6 @@
     }
     textarea { height: 100px; resize: none; }
 
-    /* Conditional Zcal Box */
     #zcal-booking-box {
       display: none;
       margin-top: 20px;
@@ -100,7 +99,7 @@
 <body>
 
   <div class="logo-header">
-    <img src="pactful-logo.png" alt="Pactful Logo" class="logo-img">
+    <a href="index.html"><img src="/images/pactful-logo.png" alt="Pactful Logo" class="logo-img"></a>
   </div>
 
   <div class="container">
@@ -110,8 +109,15 @@
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
 
-      <form id="pactfulSurvey" action="https://formspree.io/f/pactful.coaching@gmail.com" method="POST">
+      <!-- UPDATED FORM ACTION WITH YOUR NEW FORMSPREE ID -->
+      <form id="pactfulSurvey" action="https://formspree.io/f/mdagkyre" method="POST">
         
+        <!-- Redirect to Home Page after successful submission -->
+        <input type="hidden" name="_next" value="index.html">
+
+        <!-- HONEYPOT FIELD (Spam Protection) -->
+        <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off">
+
         <!-- STEP 1: Intro -->
         <div class="form-step active">
           <h1>Discovering your Ikigai & Second Act</h1>
